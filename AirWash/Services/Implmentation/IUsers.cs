@@ -5,13 +5,13 @@ namespace AirWash.Services.Implmentation
 {
     public interface IUsers
     {
-        Task<IEnumerable<User>> GetAllUsersAsync();
-        Task<int> GetUserByIdAsync(int id);
+        Task<IEnumerable<UserDto>> GetAllUsersAsync();
+        Task<UserDto> GetUserByIdAsync(int id);
 
-        Task<IEnumerable<User>> GetUserByNameAsync(string name);
-        Task<IEnumerable<User>> GetUserByPhoneAsync(string phoneNumber);
-        Task<IEnumerable<User>> GetUserByEmailAsync(string email);
-        Task<User> CreateUserAsync(User user);
+        Task<IEnumerable<UserDto>> GetUserByNameAsync(string name);
+        Task<IEnumerable<UserDto>> GetUserByPhoneAsync(string phoneNumber);
+        Task<IEnumerable<UserDto>> GetUserByEmailAsync(string email);
+        Task<UserDto> CreateUserAsync(UserDto user);
         Task<bool> DeleteUserAsync(int id);
     }
 }
