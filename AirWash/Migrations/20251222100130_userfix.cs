@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace AirWash.Migrations
 {
     /// <inheritdoc />
-    public partial class _2ndCreate : Migration
+    public partial class userfix : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -32,7 +32,7 @@ namespace AirWash.Migrations
                     CarWashServiceId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
                     ServiceName = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Price = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     DurationMinutes = table.Column<int>(type: "int", nullable: false)
                 },
                 constraints: table =>
@@ -56,28 +56,6 @@ namespace AirWash.Migrations
                 });
 
             migrationBuilder.CreateTable(
-                name: "Cars",
-                columns: table => new
-                {
-                    CarId = table.Column<int>(type: "int", nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
-                    RegistrationNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Make = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    Model = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    UserId = table.Column<int>(type: "int", nullable: false)
-                },
-                constraints: table =>
-                {
-                    table.PrimaryKey("PK_Cars", x => x.CarId);
-                    table.ForeignKey(
-                        name: "FK_Cars_Users_UserId",
-                        column: x => x.UserId,
-                        principalTable: "Users",
-                        principalColumn: "UserId",
-                        onDelete: ReferentialAction.Restrict);
-                });
-
-            migrationBuilder.CreateTable(
                 name: "Bookings",
                 columns: table => new
                 {
@@ -86,12 +64,9 @@ namespace AirWash.Migrations
                     BookingDate = table.Column<DateTime>(type: "datetime2", nullable: false),
                     TimeSlot = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Status = table.Column<string>(type: "nvarchar(max)", nullable: false),
-                    UserId = table.Column<int>(type: "int", nullable: false),
-                    CarId = table.Column<int>(type: "int", nullable: false),
                     CarWashServiceId = table.Column<int>(type: "int", nullable: false),
                     CarWashLocationId = table.Column<int>(type: "int", nullable: false),
-                    CarWashLocationId1 = table.Column<int>(type: "int", nullable: true),
-                    CarWashServiceId1 = table.Column<int>(type: "int", nullable: true)
+                    UserId = table.Column<int>(type: "int", nullable: true)
                 },
                 constraints: table =>
                 {
@@ -101,35 +76,46 @@ namespace AirWash.Migrations
                         column: x => x.CarWashLocationId,
                         principalTable: "CarWashLocations",
                         principalColumn: "CarWashLocationId",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Bookings_CarWashLocations_CarWashLocationId1",
-                        column: x => x.CarWashLocationId1,
-                        principalTable: "CarWashLocations",
-                        principalColumn: "CarWashLocationId");
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Bookings_CarWashServices_CarWashServiceId",
                         column: x => x.CarWashServiceId,
                         principalTable: "CarWashServices",
                         principalColumn: "CarWashServiceId",
-                        onDelete: ReferentialAction.Restrict);
-                    table.ForeignKey(
-                        name: "FK_Bookings_CarWashServices_CarWashServiceId1",
-                        column: x => x.CarWashServiceId1,
-                        principalTable: "CarWashServices",
-                        principalColumn: "CarWashServiceId");
-                    table.ForeignKey(
-                        name: "FK_Bookings_Cars_CarId",
-                        column: x => x.CarId,
-                        principalTable: "Cars",
-                        principalColumn: "CarId",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
                         name: "FK_Bookings_Users_UserId",
                         column: x => x.UserId,
                         principalTable: "Users",
+                        principalColumn: "UserId");
+                });
+
+            migrationBuilder.CreateTable(
+                name: "Cars",
+                columns: table => new
+                {
+                    CarId = table.Column<int>(type: "int", nullable: false)
+                        .Annotation("SqlServer:Identity", "1, 1"),
+                    RegistrationNumber = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Make = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    Model = table.Column<string>(type: "nvarchar(max)", nullable: false),
+                    UserId = table.Column<int>(type: "int", nullable: false),
+                    BookingId = table.Column<int>(type: "int", nullable: true)
+                },
+                constraints: table =>
+                {
+                    table.PrimaryKey("PK_Cars", x => x.CarId);
+                    table.ForeignKey(
+                        name: "FK_Cars_Bookings_BookingId",
+                        column: x => x.BookingId,
+                        principalTable: "Bookings",
+                        principalColumn: "BookingId");
+                    table.ForeignKey(
+                        name: "FK_Cars_Users_UserId",
+                        column: x => x.UserId,
+                        principalTable: "Users",
                         principalColumn: "UserId",
-                        onDelete: ReferentialAction.Restrict);
+                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -138,7 +124,7 @@ namespace AirWash.Migrations
                 {
                     PaymentId = table.Column<int>(type: "int", nullable: false)
                         .Annotation("SqlServer:Identity", "1, 1"),
-                    Amount = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
+                    Amount = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
                     PaymentMethod = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PaymentStatus = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     PaymentDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -156,19 +142,9 @@ namespace AirWash.Migrations
                 });
 
             migrationBuilder.CreateIndex(
-                name: "IX_Bookings_CarId",
-                table: "Bookings",
-                column: "CarId");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Bookings_CarWashLocationId",
                 table: "Bookings",
                 column: "CarWashLocationId");
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Bookings_CarWashLocationId1",
-                table: "Bookings",
-                column: "CarWashLocationId1");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Bookings_CarWashServiceId",
@@ -176,14 +152,14 @@ namespace AirWash.Migrations
                 column: "CarWashServiceId");
 
             migrationBuilder.CreateIndex(
-                name: "IX_Bookings_CarWashServiceId1",
-                table: "Bookings",
-                column: "CarWashServiceId1");
-
-            migrationBuilder.CreateIndex(
                 name: "IX_Bookings_UserId",
                 table: "Bookings",
                 column: "UserId");
+
+            migrationBuilder.CreateIndex(
+                name: "IX_Cars_BookingId",
+                table: "Cars",
+                column: "BookingId");
 
             migrationBuilder.CreateIndex(
                 name: "IX_Cars_UserId",
@@ -201,6 +177,9 @@ namespace AirWash.Migrations
         protected override void Down(MigrationBuilder migrationBuilder)
         {
             migrationBuilder.DropTable(
+                name: "Cars");
+
+            migrationBuilder.DropTable(
                 name: "Payments");
 
             migrationBuilder.DropTable(
@@ -211,9 +190,6 @@ namespace AirWash.Migrations
 
             migrationBuilder.DropTable(
                 name: "CarWashServices");
-
-            migrationBuilder.DropTable(
-                name: "Cars");
 
             migrationBuilder.DropTable(
                 name: "Users");

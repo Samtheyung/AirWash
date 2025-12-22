@@ -4,10 +4,11 @@ namespace AirWash.DTOs
 {
     public class UserDto
     {
-        //public UserDto()
-        //{
-        //    user = new List<User?>();
-        //}
+        public UserDto()
+        {
+           // Bookings = new List<BookingDto>();
+            Cars = new List<CarDto>();
+        }
 
         //public List<User?> user { get; set; }
 
@@ -18,8 +19,8 @@ namespace AirWash.DTOs
         public string responseMessage { get; set; }
 
         // Navigation properties
-        public ICollection<Car> Cars { get; set; }
-        public ICollection<Booking> Bookings { get; set; }
+        public ICollection<CarDto> Cars { get; set; }
+       // public ICollection<BookingDto> Bookings { get; set; }
 
     }
 }

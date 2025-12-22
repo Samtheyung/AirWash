@@ -5,6 +5,17 @@ namespace AirWash.Models
 {
     public class Booking
     {
+        public Booking()
+        {
+            Car = new List<Car>();
+            //User = new List<User>();
+            //CarWashService = new List<CarWashService>();
+            //CarWashLocation = new List<CarWashLocation>();
+            //Payment = new List<Payment>();
+
+        }
+
+
         [Key]
         public int BookingId { get; set; }   // PK
         public DateTime BookingDate { get; set; }
@@ -13,23 +24,30 @@ namespace AirWash.Models
 
         // Foreign Keys
 
-        [ForeignKey("UserId")]
-        public int UserId { get; set; }
-
-        [ForeignKey("CarId")]
-        public int CarId { get; set; }
-
-        [ForeignKey("CarWashServiceId")]
-        public int CarWashServiceId { get; set; }
-
-        [ForeignKey("CarWashLocationId")]
-        public int CarWashLocationId { get; set; }
+        //public int UserId { get; set; }
+        //public int CarId { get; set; }
+        //public int CarWashServiceId { get; set; }
+        //public int CarWashLocationId { get; set; }
+        //public int PaymentId { get; set; }
 
         // Navigation properties
-        public User User { get; set; }
-        public Car Car { get; set; }
+        //[ForeignKey(nameof(UserId))]
+        public User Users { get; }
+
+
+        //[ForeignKey(nameof(CarId))]
+        public List<Car> Car { get; set; }
+
+        //[ForeignKey(nameof(CarWashServiceId))]
         public CarWashService CarWashService { get; set; }
+
+
+        //[ForeignKey(nameof(CarWashLocationId))]
         public CarWashLocation CarWashLocation { get; set; }
+
+
+        //[ForeignKey(nameof(PaymentId))]
         public Payment Payment { get; set; }
+
     }
 }

@@ -23,50 +23,57 @@ namespace AirWash.Repository
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             // Car → User
-            modelBuilder.Entity<Car>()
-                .HasOne(c => c.User)
-                .WithMany(u => u.Cars)
-                .HasForeignKey(c => c.UserId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevents cascade
+            //modelBuilder.Entity<Car>()
+            //    .HasOne(c => c.User)
+            //    .WithMany(b => b.Cars)
+            //    .HasForeignKey(c => c.UserId)
+            //    .OnDelete(DeleteBehavior.Restrict); // Prevents cascade
 
-            // Booking → User
-            modelBuilder.Entity<Booking>()
-                .HasOne(b => b.User)
-                .WithMany(u => u.Bookings)
-                .HasForeignKey(b => b.UserId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevents cascade
+            //    // User → Booking
+            //    modelBuilder.Entity<User>()
+            //        .HasOne(b => b.Bookings)
+            //        .WithMany()
+            //        .HasForeignKey(b => b.UserId)
+            //        .OnDelete(DeleteBehavior.Restrict); // Prevents cascade
 
-            // Booking → Car
-            modelBuilder.Entity<Booking>()
-                .HasOne(b => b.Car)
-                .WithMany()
-                .HasForeignKey(b => b.CarId)
-                .OnDelete(DeleteBehavior.Restrict); // Prevents cascade
+            //    // Booking → Car
+            //    modelBuilder.Entity<Booking>()
+            //        .HasOne(b => b.Car)
+            //        .WithMany()
+            //        .HasForeignKey(b => b.CarId)
+            //        .OnDelete(DeleteBehavior.Restrict); // Prevents cascade
 
-            // Booking → CarWashService
-            modelBuilder.Entity<Booking>()
-                .HasOne(b => b.CarWashService)
-                .WithMany()
-                .HasForeignKey(b => b.CarWashServiceId)
-                .OnDelete(DeleteBehavior.Restrict);
+            //    // Booking → CarWashService
+            //    modelBuilder.Entity<Booking>()
+            //        .HasOne(b => b.CarWashService)
+            //        .WithMany()
+            //        .HasForeignKey(b => b.CarWashServiceId)
+            //        .OnDelete(DeleteBehavior.Restrict);
 
-            // Booking → CarWashLocation
-            modelBuilder.Entity<Booking>()
-                .HasOne(b => b.CarWashLocation)
-                .WithMany()
-                .HasForeignKey(b => b.CarWashLocationId)
-                .OnDelete(DeleteBehavior.Restrict);
+            //    // Booking → CarWashLocation
+            //    modelBuilder.Entity<Booking>()
+            //        .HasOne(b => b.CarWashLocation)
+            //        .WithMany()
+            //        .HasForeignKey(b => b.CarWashLocationId)
+            //        .OnDelete(DeleteBehavior.Restrict);
 
-            // Decimal precision for Price and Amount
-            modelBuilder.Entity<CarWashService>()
-                .Property(c => c.Price)
-                .HasPrecision(18, 2);
+            //    // Booking → Payment
+            //    modelBuilder.Entity<Booking>()
+            //        .HasOne(b => b.Payment)
+            //        .WithMany()
+            //        .HasForeignKey(b => b.PaymentId)
+            //        .OnDelete(DeleteBehavior.Restrict);
 
-            modelBuilder.Entity<Payment>()
-                .Property(p => p.Amount)
-                .HasPrecision(18, 2);
+            //    // Decimal precision for Price and Amount
+            //    modelBuilder.Entity<CarWashService>()
+            //        .Property(c => c.Price)
+            //        .HasPrecision(18, 2);
 
-            base.OnModelCreating(modelBuilder);
+            //    modelBuilder.Entity<Payment>()
+            //        .Property(p => p.Amount)
+            //        .HasPrecision(18, 2);
+
+            //    base.OnModelCreating(modelBuilder);
         }
-    }
+        }
 }

@@ -1,0 +1,16 @@
+﻿namespace AirWash.DTOs
+{
+    public class CarWashServiceDto
+    {
+        public CarWashServiceDto()
+        {
+            //Bookings = new List<BookingDto>();
+        }
+        public string ServiceName { get; set; }
+        public decimal Price { get; set; }
+        public int DurationMinutes { get; set; }
+        public bool isSuccess { get; set; }
+
+       // public BookingDto Bookings { get; set; }
+    }
+}

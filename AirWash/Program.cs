@@ -1,18 +1,30 @@
+using AirWash.DTOs;
 using AirWash.Repository;
 using AirWash.Repository.Implmentation;
 using AirWash.Services;
 using AirWash.Services.Implmentation;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.SqlServer;
+using Microsoft.Extensions.DependencyInjection;
+using AutoMapper;
+using AirWash.Util;
 
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 
 builder.Services.AddControllers();
+builder.Services.AddAutoMapper(typeof(Helper));
+//builder.Services.AddAutoMapper(config =>
+//{
+//    config.AddProfile<UserProfile>();
+//});
+
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<IUsers, UserService>();
 builder.Services.AddScoped<IUsersRepository, UserRepository>();
+
+
 //builder.Services.AddTransient<ICarWashServices, CarWashServices>();
 //builder.Services.AddTransient<ICarWashServicesRepository, CarWashServicesRepository>();
 //builder.Services.AddTransient<ICars,CarsRepository>();

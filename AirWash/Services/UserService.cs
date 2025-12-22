@@ -14,7 +14,7 @@ namespace AirWash.Services
         private readonly IMapper _mapper;
         private readonly ILogger<UserService> _logger;
         private readonly CarWashDbContext _dbContext;
-        UserDto userResponse = new UserDto();
+        
         //IEnumerable<UserDto> userResponse1 = new IEnumerable<UserDto>();
         public UserService(IUsersRepository userRepository, IMapper mapper, ILogger<UserService> logger)
         {
@@ -24,14 +24,16 @@ namespace AirWash.Services
 
         }
 
-        public async Task<UserDto> CreateUserAsync(UserDto user)
+        public async Task<UserDto> CreateUserAsync(CreateUserRequest userdto)
         {
+            UserDto userResponse = new UserDto();
 
-            
             try
             {
+                
+                var user = _mapper.Map<User>(userdto);
                 var createUser = await _userRepository.CreateUserAsync(user);
-                if (createUser == null)
+                if (!createUser)
                 {
                     userResponse.isSuccess = false;
                     _logger.LogError("Failed to create user.");
@@ -48,7 +50,7 @@ namespace AirWash.Services
                     userResponse.Email = string.Empty;
                     userResponse.Phone = string.Empty;
                     userResponse.Name = string.Empty;
-                    userResponse.Bookings = null;
+                    //userResponse.Bookings = null;
                     userResponse.Cars = null;
                     _logger.LogError("Failed to create user.");
                     return userResponse;
@@ -58,7 +60,7 @@ namespace AirWash.Services
                 userResponse.Email = mappedResponse.Email;
                 userResponse.Phone = mappedResponse.Phone;
                 userResponse.Name = mappedResponse.Name;
-                userResponse.Bookings = mappedResponse.Bookings;
+                //userResponse.Bookings = mappedResponse.Bookings;
                 userResponse.Cars = mappedResponse.Cars;
                 _logger.LogInformation($"User created successfully.");
                 return userResponse;
@@ -71,7 +73,7 @@ namespace AirWash.Services
                 userResponse.Email = string.Empty;
                 userResponse.Phone = string.Empty;
                 userResponse.Name = string.Empty;
-                userResponse.Bookings = null;
+                //userResponse.Bookings = null;
                 userResponse.Cars = null;
 
                 return userResponse;
@@ -82,6 +84,7 @@ namespace AirWash.Services
 
         public async Task<bool> DeleteUserAsync(int id)
         {
+
             var deleteUser = await _userRepository.DeleteUserAsync(id);
             if (deleteUser == null)
             {
@@ -94,6 +97,7 @@ namespace AirWash.Services
         {
             try
             {
+                UserDto userResponse = new UserDto();
 
                 var users = await _userRepository.GetAllUsersAsync();
                 if (users == null || !users.Any())
@@ -150,8 +154,10 @@ namespace AirWash.Services
 
         public async Task<UserDto> GetUserByIdAsync(int id)
         {
+            UserDto userResponse = new UserDto();
             try
             {
+                
                 _logger.LogInformation($"Fetching user with ID: {id}");
                 var user = _userRepository.GetUserByIdAsync(id);
                 if (user == null)

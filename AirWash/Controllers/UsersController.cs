@@ -76,7 +76,7 @@ namespace AirWash.Controllers
 
         // POST api/<UsersController>
         [HttpPost("create-user")]
-        public async Task<IActionResult> CreateUser([FromBody] UserDto createUser)
+        public async Task<IActionResult> CreateUser([FromBody] CreateUserRequest createUser)
         {
             try
             {

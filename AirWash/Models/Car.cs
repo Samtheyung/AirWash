@@ -1,9 +1,15 @@
 ﻿using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace AirWash.Models
 {
     public class Car
     {
+
+        public Car()
+        {
+            //User = new List<User>();
+        }
         [Key]
         public int CarId { get; set; }   // PK
         public string RegistrationNumber { get; set; }
@@ -12,6 +18,8 @@ namespace AirWash.Models
 
         // Foreign Key
         public int UserId { get; set; }
+
+        //[ForeignKey(nameof(UserId))]
         public User User { get; set; }
     }
 }

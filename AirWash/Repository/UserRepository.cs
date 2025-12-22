@@ -9,15 +9,14 @@ namespace AirWash.Repository
 {
     public class UserRepository : IUsersRepository
     {
-        private readonly IUsersRepository _userRepository;
+       // private readonly IUsersRepository _userRepository;
         private readonly IMapper _mapper;
-        private readonly ILogger<UserService> _logger;
+        private readonly ILogger<UserRepository> _logger;
         private readonly CarWashDbContext _dbContext;
 
-        public UserRepository(IUsersRepository userRepository, IMapper mapper, ILogger<UserService> logger, CarWashDbContext dbContext)
+        public UserRepository(ILogger<UserRepository> logger, CarWashDbContext dbContext)
         {
-            _userRepository = userRepository;
-            _mapper = mapper;
+            //_userRepository = userRepository;
             _logger = logger;
             _dbContext = dbContext;
         }
@@ -41,7 +40,8 @@ namespace AirWash.Repository
         public async Task<User> GetUserByIdAsync(int id)
         {
             _logger.LogInformation($"Fetching user with ID: {id}");
-            var user = await _dbContext.Users.Include(u => u.Cars).Include(u => u.Bookings).FirstOrDefaultAsync(u => u.UserId == id);
+            //var user = await _dbContext.Users.Include(u => u.Cars).Include(u => u.Bookings).FirstOrDefaultAsync(u => u.UserId == id);
+            var user = await _dbContext.Users.Include(u => u.Bookings).FirstOrDefaultAsync(u => u.UserId == id);
 
             if (user == null)
             {
@@ -55,7 +55,8 @@ namespace AirWash.Repository
         public async Task<IEnumerable<User?>> GetUserByNameAsync(string name)
         {
             _logger.LogInformation($"Fetching user with Name: {name}");
-            var user = await _dbContext.Users.Include(u => u.Cars).Include(u => u.Bookings).Where(u => u.Name.Equals(name)).ToListAsync();
+            //var user = await _dbContext.Users.Include(u => u.Cars).Include(u => u.Bookings).Where(u => u.Name.Equals(name)).ToListAsync();
+            var user = await _dbContext.Users.Include(u => u.Bookings).Where(u => u.Name.Equals(name)).ToListAsync();
 
             if (!user.Any())
             {
@@ -69,7 +70,8 @@ namespace AirWash.Repository
         public async Task<IEnumerable<User?>> GetUserByPhoneAsync(string phoneNumber)
         {
             _logger.LogInformation($"Fetching user with phoneNumber: {phoneNumber}");
-            var user = await _dbContext.Users.Include(u => u.Cars).Include(u => u.Bookings).Where(u => u.Phone == phoneNumber).ToListAsync();
+            //var user = await _dbContext.Users.Include(u => u.Cars).Include(u => u.Bookings).Where(u => u.Phone == phoneNumber).ToListAsync();
+            var user = await _dbContext.Users.Include(u => u.Bookings).Where(u => u.Phone == phoneNumber).ToListAsync();
 
             if (!user.Any())
             {
@@ -83,7 +85,7 @@ namespace AirWash.Repository
         public async Task<IEnumerable<User?>> GetUserByEmailAsync(string email)
         {
             _logger.LogInformation($"Fetching user with email: {email}");
-            var user = await _dbContext.Users.Include(u => u.Cars).Include(u => u.Bookings).Where(u => u.Email.Equals(email)).ToListAsync();
+            var user = await _dbContext.Users.Include(u => u.Bookings).Where(u => u.Email.Equals(email)).ToListAsync();
 
             if (!user.Any())
             {
@@ -94,20 +96,20 @@ namespace AirWash.Repository
             return user;
         }
 
-        public async Task<User> CreateUserAsync(UserDto user)
+        public async Task<bool> CreateUserAsync(User user)
         {
             _logger.LogInformation("Creating a new user.");
-            var mappedUser = _mapper.Map<User>(user);
-            _dbContext.Users.Add(mappedUser);
+            //var mappedUser = _mapper.Map<User>(user);
+            //_dbContext.Users.Add(mappedUser);
             var createUser = await _dbContext.SaveChangesAsync();
             if (createUser <= 0)
             {
                 _logger.LogError("Failed to create a new user.");
 
-                return null;
+                return false;
             }
-            _logger.LogInformation($"User created with ID: {mappedUser.UserId}");
-            return mappedUser;
+            _logger.LogInformation($"User created with ID: {user.UserId}");
+            return true;
         }
 
         public async Task<bool> DeleteUserAsync(int id)
