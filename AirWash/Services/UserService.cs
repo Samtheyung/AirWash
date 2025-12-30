@@ -1,7 +1,9 @@
 ﻿using AirWash.DTOs;
 using AirWash.Models;
+using AirWash.Models.Requests;
 using AirWash.Repository;
 using AirWash.Repository.Implmentation;
+using AirWash.Responses;
 using AirWash.Services.Implmentation;
 using AutoMapper;
 using Microsoft.EntityFrameworkCore;
@@ -11,76 +13,64 @@ namespace AirWash.Services
     public class UserService : IUsers
     {
         private readonly IUsersRepository _userRepository;
+        //private readonly IBookingRepository _bookingRepository; 
         private readonly IMapper _mapper;
         private readonly ILogger<UserService> _logger;
         private readonly CarWashDbContext _dbContext;
-        
+        //private readonly IBookingService _bookingService;
+
         //IEnumerable<UserDto> userResponse1 = new IEnumerable<UserDto>();
         public UserService(IUsersRepository userRepository, IMapper mapper, ILogger<UserService> logger)
         {
             _userRepository = userRepository;
+            //_bookingService = bookingService;   
+            //_bookingRepository = bookingRepository;
             _mapper = mapper;
             _logger = logger;
 
         }
 
-        public async Task<UserDto> CreateUserAsync(CreateUserRequest userdto)
+        public async Task<CreateUserResponse> CreateUserAsync(UserDto userdto)
         {
-            UserDto userResponse = new UserDto();
+            CreateUserResponse userResponse = new CreateUserResponse();
 
             try
             {
                 
                 var user = _mapper.Map<User>(userdto);
-                var createUser = await _userRepository.CreateUserAsync(user);
-                if (!createUser)
-                {
-                    userResponse.isSuccess = false;
-                    _logger.LogError("Failed to create user.");
-                    return userResponse;
-                }
-                //userResponse.Add(_mapper.Map<UserDto>(createUser));
-                _logger.LogInformation($"Trying to Map source object -------> User DTO");
-                var mappedResponse = _mapper.Map<UserDto>(createUser);
-                if (mappedResponse == null)
-                {
 
+
+                var createUser = await _userRepository.CreateUserAsync(user);
+                if (createUser == null)
+                {
                     userResponse.isSuccess = false;
-                    userResponse.responseMessage = "Failed to create user";
-                    userResponse.Email = string.Empty;
-                    userResponse.Phone = string.Empty;
-                    userResponse.Name = string.Empty;
-                    //userResponse.Bookings = null;
-                    userResponse.Cars = null;
                     _logger.LogError("Failed to create user.");
                     return userResponse;
                 }
+
+                var mappedUser = _mapper.Map<UserDto>(createUser);
+                userResponse.User = mappedUser;
                 userResponse.isSuccess = true;
-                userResponse.responseMessage = $"User created successfully.";
-                userResponse.Email = mappedResponse.Email;
-                userResponse.Phone = mappedResponse.Phone;
-                userResponse.Name = mappedResponse.Name;
-                //userResponse.Bookings = mappedResponse.Bookings;
-                userResponse.Cars = mappedResponse.Cars;
-                _logger.LogInformation($"User created successfully.");
+                userResponse.responseMessage = "User created successfully.";
                 return userResponse;
+
+
             }
             catch (Exception ex) {
 
 
                 userResponse.isSuccess = false;
                 userResponse.responseMessage = $"Error while trying to create user, \nException: {ex.InnerException.Message}";
-                userResponse.Email = string.Empty;
-                userResponse.Phone = string.Empty;
-                userResponse.Name = string.Empty;
-                //userResponse.Bookings = null;
-                userResponse.Cars = null;
+                //userResponse.Booking = null;
+                userResponse.User = null;
 
                 return userResponse;
             }
             
 
         }
+
+
 
         public async Task<bool> DeleteUserAsync(int id)
         {

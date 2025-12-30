@@ -96,20 +96,29 @@ namespace AirWash.Repository
             return user;
         }
 
-        public async Task<bool> CreateUserAsync(User user)
+        public async Task<User> CreateUserAsync(User user)
         {
             _logger.LogInformation("Creating a new user.");
             //var mappedUser = _mapper.Map<User>(user);
             //_dbContext.Users.Add(mappedUser);
+            var addUser = _dbContext.Users.Add(user);
+            if(addUser == null)
+            {
+                _logger.LogError("Failed to add user to the database context.");
+                return null ;
+            }
             var createUser = await _dbContext.SaveChangesAsync();
             if (createUser <= 0)
             {
-                _logger.LogError("Failed to create a new user.");
+                _logger.LogError("Failed to save new user to database.");
 
-                return false;
+                return null;
             }
+
             _logger.LogInformation($"User created with ID: {user.UserId}");
-            return true;
+
+            //var userResponse = await _dbContext.Users.FirstOrDefaultAsync(u => u.UserId == user.UserId);
+            return user;
         }
 
         public async Task<bool> DeleteUserAsync(int id)

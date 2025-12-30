@@ -8,6 +8,7 @@ using Microsoft.EntityFrameworkCore.SqlServer;
 using Microsoft.Extensions.DependencyInjection;
 using AutoMapper;
 using AirWash.Util;
+using AirWash.Repository.Implementation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -22,7 +23,24 @@ builder.Services.AddAutoMapper(typeof(Helper));
 
 builder.Services.AddScoped<UserService>();
 builder.Services.AddScoped<IUsers, UserService>();
+//builder.Services.AddTransient<IBookingService, UserService>();
 builder.Services.AddScoped<IUsersRepository, UserRepository>();
+
+builder.Services.AddScoped<BookingsService>();
+builder.Services.AddScoped<IBookingService, BookingsService>();
+builder.Services.AddScoped<IBookingRepository, BookingsRepository>();
+
+builder.Services.AddScoped<CarsService>();
+builder.Services.AddScoped<ICarService, CarsService>();
+builder.Services.AddScoped<ICarRepository, CarsRepository>();
+
+builder.Services.AddScoped<ComplexService>();
+builder.Services.AddScoped<IComplexService, ComplexService>();
+builder.Services.AddScoped<IComplexRepository, ComplexRepository>();
+
+builder.Services.AddScoped<CarWashLocationService>();
+builder.Services.AddScoped<ICarWashLocationService, CarWashLocationService>();
+builder.Services.AddScoped<ICarWashLocationRepository, CarWashLocationRepository>();
 
 
 //builder.Services.AddTransient<ICarWashServices, CarWashServices>();

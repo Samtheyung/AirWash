@@ -17,6 +17,8 @@ namespace AirWash.Models
         public string Email { get; set; }
         public string Phone { get; set; }
 
+
+
         //public int BookingId { get; set; }
         //public int CarId { get; set; }
 
@@ -29,9 +31,9 @@ namespace AirWash.Models
         //public Booking Bookings { get; set; }
 
         //[ForeignKey(nameof(CarId))]
-        public ICollection<Car> Cars { get; set; } = new List<Car>();
+        //public List<Car> Cars { get; set; } = new List<Car>();
 
         //[ForeignKey(nameof(BookingId))]
-        public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
+        public List<Booking> Bookings { get; set; } = new List<Booking>();
     }
 }

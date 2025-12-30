@@ -14,8 +14,12 @@ namespace AirWash.Models
         [Key]
         public int CarWashServiceId { get; set; }   // PK
         public string ServiceName { get; set; }
-        public decimal Price { get; set; }
+        public double Price { get; set; }
         public int DurationMinutes { get; set; }
+
+        public string CarType { get; set; }
+
+        //public int BookingId { get; set; }
 
 
         //public int BookingId { get; set; }

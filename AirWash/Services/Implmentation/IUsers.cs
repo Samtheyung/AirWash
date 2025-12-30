@@ -1,5 +1,6 @@
 ﻿using AirWash.DTOs;
-using AirWash.Models;
+using AirWash.Models.Requests;
+using AirWash.Responses;
 
 namespace AirWash.Services.Implmentation
 {
@@ -11,7 +12,7 @@ namespace AirWash.Services.Implmentation
         Task<IEnumerable<UserDto>> GetUserByNameAsync(string name);
         Task<IEnumerable<UserDto>> GetUserByPhoneAsync(string phoneNumber);
         Task<IEnumerable<UserDto>> GetUserByEmailAsync(string email);
-        Task<UserDto> CreateUserAsync(CreateUserRequest user);
+        Task<CreateUserResponse> CreateUserAsync(UserDto user);
         Task<bool> DeleteUserAsync(int id);
     }
 }

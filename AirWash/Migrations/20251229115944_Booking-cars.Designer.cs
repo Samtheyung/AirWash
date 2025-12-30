@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AirWash.Migrations
 {
     [DbContext(typeof(CarWashDbContext))]
-    [Migration("20251222100130_userfix")]
-    partial class userfix
+    [Migration("20251229115944_Booking-cars")]
+    partial class Bookingcars
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -36,12 +36,6 @@ namespace AirWash.Migrations
                     b.Property<DateTime>("BookingDate")
                         .HasColumnType("datetime2");
 
-                    b.Property<int>("CarWashLocationId")
-                        .HasColumnType("int");
-
-                    b.Property<int>("CarWashServiceId")
-                        .HasColumnType("int");
-
                     b.Property<string>("Status")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -50,14 +44,10 @@ namespace AirWash.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int?>("UserId")
+                    b.Property<int>("UserId")
                         .HasColumnType("int");
 
                     b.HasKey("BookingId");
-
-                    b.HasIndex("CarWashLocationId");
-
-                    b.HasIndex("CarWashServiceId");
 
                     b.HasIndex("UserId");
 
@@ -72,7 +62,7 @@ namespace AirWash.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CarId"));
 
-                    b.Property<int?>("BookingId")
+                    b.Property<int>("BookingId")
                         .HasColumnType("int");
 
                     b.Property<string>("Make")
@@ -87,14 +77,7 @@ namespace AirWash.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
-                    b.Property<int>("UserId")
-                        .HasColumnType("int");
-
                     b.HasKey("CarId");
-
-                    b.HasIndex("BookingId");
-
-                    b.HasIndex("UserId");
 
                     b.ToTable("Cars");
                 });
@@ -111,11 +94,16 @@ namespace AirWash.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("ComplexId")
+                        .HasColumnType("int");
+
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("CarWashLocationId");
+
+                    b.HasIndex("ComplexId");
 
                     b.ToTable("CarWashLocations");
                 });
@@ -143,6 +131,31 @@ namespace AirWash.Migrations
                     b.ToTable("CarWashServices");
                 });
 
+            modelBuilder.Entity("AirWash.Models.ComplexTable", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("ComplexName")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("ComplexType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("complexAddress")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("ComplexTable");
+                });
+
             modelBuilder.Entity("AirWash.Models.Payment", b =>
                 {
                     b.Property<int>("PaymentId")
@@ -153,9 +166,6 @@ namespace AirWash.Migrations
 
                     b.Property<decimal>("Amount")
                         .HasColumnType("decimal(18,2)");
-
-                    b.Property<int>("BookingId")
-                        .HasColumnType("int");
 
                     b.Property<DateTime>("PaymentDate")
                         .HasColumnType("datetime2");
@@ -169,9 +179,6 @@ namespace AirWash.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.HasKey("PaymentId");
-
-                    b.HasIndex("BookingId")
-                        .IsUnique();
 
                     b.ToTable("Payments");
                 });
@@ -203,66 +210,27 @@ namespace AirWash.Migrations
 
             modelBuilder.Entity("AirWash.Models.Booking", b =>
                 {
-                    b.HasOne("AirWash.Models.CarWashLocation", "CarWashLocation")
-                        .WithMany()
-                        .HasForeignKey("CarWashLocationId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("AirWash.Models.CarWashService", "CarWashService")
-                        .WithMany()
-                        .HasForeignKey("CarWashServiceId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
                     b.HasOne("AirWash.Models.User", null)
                         .WithMany("Bookings")
-                        .HasForeignKey("UserId");
-
-                    b.Navigation("CarWashLocation");
-
-                    b.Navigation("CarWashService");
-                });
-
-            modelBuilder.Entity("AirWash.Models.Car", b =>
-                {
-                    b.HasOne("AirWash.Models.Booking", null)
-                        .WithMany("Car")
-                        .HasForeignKey("BookingId");
-
-                    b.HasOne("AirWash.Models.User", "User")
-                        .WithMany("Cars")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("User");
                 });
 
-            modelBuilder.Entity("AirWash.Models.Payment", b =>
+            modelBuilder.Entity("AirWash.Models.CarWashLocation", b =>
                 {
-                    b.HasOne("AirWash.Models.Booking", "Booking")
-                        .WithOne("Payment")
-                        .HasForeignKey("AirWash.Models.Payment", "BookingId")
+                    b.HasOne("AirWash.Models.ComplexTable", "Complex")
+                        .WithMany()
+                        .HasForeignKey("ComplexId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("Booking");
-                });
-
-            modelBuilder.Entity("AirWash.Models.Booking", b =>
-                {
-                    b.Navigation("Car");
-
-                    b.Navigation("Payment")
-                        .IsRequired();
+                    b.Navigation("Complex");
                 });
 
             modelBuilder.Entity("AirWash.Models.User", b =>
                 {
                     b.Navigation("Bookings");
-
-                    b.Navigation("Cars");
                 });
 #pragma warning restore 612, 618
         }

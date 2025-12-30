@@ -1,10 +1,10 @@
 ﻿using AirWash.DTOs;
 
-namespace AirWash.Models
+namespace AirWash.Models.Requests
 {
     public class CreateUserRequest
     {
-        public CreateUserRequest() { }
+        //public CreateUserRequest() { }
         public UserDto User { get; set; }
 
     }

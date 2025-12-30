@@ -13,6 +13,9 @@ namespace AirWash.Models
         public int CarWashLocationId { get; set; }   // PK
         public string Name { get; set; }
         public string Address { get; set; }
+
+        public ComplexTable Complex {  get; set; }
+
         //public int BookingId { get; set; }
 
         //[ForeignKey(nameof(BookingId))]

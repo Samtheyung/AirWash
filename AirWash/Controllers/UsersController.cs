@@ -1,5 +1,5 @@
 ﻿using AirWash.DTOs;
-using AirWash.Models;
+using AirWash.Models.Requests;
 using AirWash.Services;
 using AirWash.Services.Implmentation;
 using Microsoft.AspNetCore.Mvc;
@@ -80,7 +80,7 @@ namespace AirWash.Controllers
         {
             try
             {
-                var userResponse = await _userService.CreateUserAsync(createUser);
+                var userResponse = await _userService.CreateUserAsync(createUser.User);
                 if (userResponse == null || !userResponse.isSuccess)
                 {
                     _logger.LogError("User creation failed.");

@@ -15,8 +15,11 @@ namespace AirWash.DTOs
 
         public string blockNumber { get; set; }
         public string companyName { get; set; }
-        public bool isSuccess { get; set; }
 
-        public BookingDto Bookings { get; set; }
+        public string responseMessage { get; set; }
+        public bool isSuccess { get; set; }
+        public ComplexTableDto Complex { get; set; }
+
+        //public BookingDto Bookings { get; set; }
     }
 }

@@ -18,10 +18,10 @@ namespace AirWash.Models
         public DateTime PaymentDate { get; set; }
 
         // Foreign Key (One-to-One)
-        public int BookingId { get; set; }
+        //public int BookingId { get; set; }
 
-        [ForeignKey(nameof(BookingId))]
-        public Booking Booking { get; set; }
+        //[ForeignKey(nameof(BookingId))]
+        //public Booking Booking { get; set; }
 
    
 

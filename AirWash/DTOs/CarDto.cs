@@ -13,6 +13,11 @@ namespace AirWash.DTOs
         public string Make { get; set; }
         public string Model { get; set; }
         public bool isSuccess { get; set; }
+        public string responseMessage { get; set; }
+
+        public CarWashLocationDto CarWashLocation { get; set; }
+        public CarWashServiceDto CarWashService { get; set; }
+
 
         // Foreign Key
         //public ICollection<UserDto> User { get; set; }

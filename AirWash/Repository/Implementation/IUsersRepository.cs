@@ -11,7 +11,7 @@ namespace AirWash.Repository.Implmentation
         Task<IEnumerable<User?>> GetUserByNameAsync(string name);
         Task<IEnumerable<User?>> GetUserByPhoneAsync(string phoneNumber);
         Task<IEnumerable<User?>> GetUserByEmailAsync(string email);
-        Task<bool> CreateUserAsync(User user);
+        Task<User> CreateUserAsync(User user);
         Task<bool> DeleteUserAsync(int id);
     }
 }
