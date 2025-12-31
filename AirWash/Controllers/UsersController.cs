@@ -48,7 +48,7 @@ namespace AirWash.Controllers
 
         // GET api/<UsersController>/5
         [HttpGet("get-all-users-by-userid")]
-        public async Task<IActionResult> GetAllUsersByUserId(int id)
+        public async Task<IActionResult> GetAllUsersByUserId([FromQuery]int id)
         {
             try
             {

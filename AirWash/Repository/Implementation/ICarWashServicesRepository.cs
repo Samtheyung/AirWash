@@ -4,10 +4,11 @@ namespace AirWash.Repository.Implmentation
 {
     public interface ICarWashServicesRepository
     {
-        Task<CarWashService> createCarWashServiceAsync(CarWashService carWashService);
+        Task<CarWashService> CreateCarWashServiceAsync(CarWashService carWashService);
 
-        Task<IEnumerable<CarWashService>> GetAllCarWashServicesAsync();
-        Task<IEnumerable<CarWashService>> GetCarWashServicesByServiceNameAsync(string serviceName);
+        Task<List<CarWashService>> GetAllCarWashServicesAsync();
+        Task<CarWashService> GetCarWashServicesByServiceNameAndCarTypeAsync(string serviceName, string carType);
         Task<bool> DeleteCarWashServiceAsync(int id);
+        Task<CarWashService> UpdateCarWashService(CarWashService carWashService);
     }
 }

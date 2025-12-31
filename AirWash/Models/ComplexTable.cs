@@ -10,7 +10,7 @@
         public string ComplexType { get; set; }
         public string complexAddress { get; set; }
 
-       // public int CarWashLocationId { get; set; }
+       public int CarWashLocationId { get; set; }
 
     }
 }

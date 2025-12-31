@@ -17,7 +17,7 @@ namespace AirWash.Util
             CreateMap<Booking, BookingDto>().ReverseMap();
             CreateMap<BookingDto, Booking>().ReverseMap();
             CreateMap<ComplexTable, ComplexTableDto>().ReverseMap();
-            CreateMap<ComplexTable, ComplexTableDto>().ReverseMap();
+            CreateMap<ComplexTableDto, ComplexTable>().ReverseMap();
             // Car wash service
             CreateMap<CarWashServiceDto, CarWashService>().ReverseMap();
 
@@ -29,13 +29,13 @@ namespace AirWash.Util
 
 
             // Car wash service
-            CreateMap<CarWashService, CarWashServiceDto>();
+            CreateMap<CarWashService, CarWashServiceDto>().ReverseMap();
 
             // Car wash location
-            CreateMap<CarWashLocation, CarWashLocationDto>();
+            CreateMap<CarWashLocation, CarWashLocationDto>().ReverseMap();
 
             // Payment
-            CreateMap<Payment, PaymentDto>();
+            CreateMap<PaymentDto, Payment>();
 
 
 

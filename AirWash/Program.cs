@@ -43,9 +43,9 @@ builder.Services.AddScoped<ICarWashLocationService, CarWashLocationService>();
 builder.Services.AddScoped<ICarWashLocationRepository, CarWashLocationRepository>();
 
 
-//builder.Services.AddTransient<ICarWashServices, CarWashServices>();
-//builder.Services.AddTransient<ICarWashServicesRepository, CarWashServicesRepository>();
-//builder.Services.AddTransient<ICars,CarsRepository>();
+builder.Services.AddScoped<ICarWashServices, CarWashServices>();
+builder.Services.AddScoped<ICarWashServicesRepository, CarWashServicesRepository>();
+builder.Services.AddScoped<CarWashServices>();
 
 // Register DbContext and connect to SQL Server
 builder.Services.AddDbContext<CarWashDbContext>(options =>

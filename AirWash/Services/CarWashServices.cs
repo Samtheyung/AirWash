@@ -13,13 +13,18 @@ namespace AirWash.Services
         private readonly IMapper _mapper;
         private readonly ICarWashServicesRepository _carWashServiceRepository;
         private readonly Helper _helper = new Helper();
+
+        //public CarWashServices()
+        //{
+            
+        //}
         public CarWashServices(ILogger<CarWashServices> logger, IMapper mapper, ICarWashServicesRepository carWashServiceRepository)
         {
             _logger = logger;
             _mapper = mapper;
             _carWashServiceRepository = carWashServiceRepository;
         }
-        public async Task<CarWashServiceDto> createCarWashLocationAsync(CarWashServiceDto carWashService)
+        public async Task<CarWashServiceDto> CreateCarWashServiceAsync(CarWashServiceDto carWashService)
         {
             CarWashServiceDto carWashServiceResponse = new CarWashServiceDto();
             try
@@ -44,9 +49,9 @@ namespace AirWash.Services
 
                 try
                 {
-                    mappedCarWashService.Price = _helper.CalculateServicePrice(mappedCarWashService.ServiceName, mappedCarWashService.CarType);
+                    mappedCarWashService.Price = _helper.CalculateServicePrice(mappedCarWashService.CarType, mappedCarWashService.ServiceName);
 
-                    var createdService = await _carWashServiceRepository.createCarWashServiceAsync(mappedCarWashService);
+                    var createdService = await _carWashServiceRepository.CreateCarWashServiceAsync(mappedCarWashService);
                     if (createdService == null)
                     {
                         _logger.LogError("Failed to create Car Wash Service in the repository layer");
@@ -82,9 +87,30 @@ namespace AirWash.Services
             throw new NotImplementedException();
         }
 
-        public Task<IEnumerable<CarWashServiceDto>> GetAllCarWashServicesAsync()
+        public async Task<List<CarWashServiceDto>> GetAllCarWashServicesAsync()
         {
-            throw new NotImplementedException();
+            try
+            {
+                var carWashServices = await  _carWashServiceRepository.GetAllCarWashServicesAsync();
+                if (carWashServices == null)
+                {
+                    _logger.LogInformation("No Car Wash Services found in the database.");
+                    return null;
+                }
+                var mappedCarWashServices = _mapper.Map<List<CarWashServiceDto>>(carWashServices);
+                if (mappedCarWashServices == null || mappedCarWashServices.Count == 0)
+                {
+                    _logger.LogInformation("Mapping resulted in no Car Wash Services.");
+                    return null;
+                }
+                return mappedCarWashServices;
+
+            }
+            catch(Exception ex)
+            {
+                _logger.LogError($"An error occurred while trying to fetch all car wash services: {ex.Message}");
+                return null;
+            }
         }
 
         public Task<CarWashServiceDto> GetCarWashServiceByIdAsync(int id)
@@ -92,7 +118,7 @@ namespace AirWash.Services
             throw new NotImplementedException();
         }
 
-        public Task<IEnumerable<CarWashServiceDto>> GetCarWashServicesByServiceNameAsync(string serviceName)
+        public Task<CarWashServiceDto> GetCarWashServicesByServiceNameAndCarTypeAsync(string serviceName, string carType)
         {
             throw new NotImplementedException();
         }

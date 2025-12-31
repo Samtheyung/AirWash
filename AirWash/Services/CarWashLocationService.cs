@@ -13,6 +13,11 @@ namespace AirWash.Services
         private readonly ICarWashLocationRepository _carWashLocationRepository;
         private readonly ComplexService _complexService;
         private readonly IMapper _mapper;
+
+        public CarWashLocationService()
+        {
+            
+        }
         public CarWashLocationService(ICarWashLocationRepository carWashLocationRepository, IMapper mapper, ILogger<CarWashLocationService> logger, ComplexService complexService)
         {
             _carWashLocationRepository = carWashLocationRepository;
@@ -52,7 +57,13 @@ namespace AirWash.Services
                 {
                     _logger.LogInformation("Mapping CarWashLocationDto to CarWashLocation model.");
                     var mappedCarWashLocation = _mapper.Map<CarWashLocation>(carWashLocation); 
+                    var mappedComplex = _mapper.Map<ComplexTable>(locationComplex);
                     _logger.LogInformation("CarWashLocationDto mapped successfully, Creating Car Wash Location in the repository.");
+
+                    //set the ComplexId for the Car Wash Location
+                    mappedCarWashLocation.ComplexId = mappedComplex.Id;
+
+
                     var createCarWashLocation = await _carWashLocationRepository.createCarWashLocationAsync(mappedCarWashLocation);
 
                     if(createCarWashLocation == null)

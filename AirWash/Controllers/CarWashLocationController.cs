@@ -19,7 +19,7 @@ namespace AirWash.Controllers
             _logger = logger;
         }
 
-        [HttpPost("create-carwashlocation")]
+        [HttpPost("create-car-wash-location")]
         public async Task<IActionResult> CreateCarWashLocationAsync([FromBody] CarWashLocationDto carWashLocationDto)
         {
             try

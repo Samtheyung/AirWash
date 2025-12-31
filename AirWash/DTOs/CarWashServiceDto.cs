@@ -7,11 +7,13 @@
             //Bookings = new List<BookingDto>();
         }
         public string ServiceName { get; set; }
-        public decimal Price { get; set; }
+        public double Price { get; set; }
         public int DurationMinutes { get; set; }
+
+        public string CarType { get; set; }
         public bool isSuccess { get; set; }
         public string responseMessage { get; set; }
-        public string CarType { get; set; }
+        
 
         // public BookingDto Bookings { get; set; }
     }

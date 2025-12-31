@@ -31,6 +31,8 @@ namespace AirWash.Services
                 {
                     //carResponse.Add(new CarDto());
                     var mappedCar = _mapper.Map<Car>(singleCar);
+                    var mappedCarWashService = _mapper.Map<CarWashService>(singleCar.CarWashService);
+                    var mappedCarWashLocation = _mapper.Map<CarWashLocation>(singleCar.CarWashLocation);
                     if (mappedCar == null)
                     {
                         carResponse[0].isSuccess = false;
@@ -38,7 +40,12 @@ namespace AirWash.Services
                         _logger.LogError("Failed to map car to DB Table.");
                         return carResponse;
                     }
+
+                    // Set foreign key relationships
                     mappedCar.BookingId = booking.BookingId;
+                    mappedCar.CarWashServiceId = mappedCarWashService.CarWashServiceId;//carWashServices.CarWashServiceId;
+                    mappedCar.CarWashLocationId = mappedCarWashLocation.CarWashLocationId;
+                    mappedCar.CarWashLocation.Complex.CarWashLocationId = mappedCarWashLocation.CarWashLocationId;
 
                     var createdCar = await _carRepository.CreateCarAsync(mappedCar);
 

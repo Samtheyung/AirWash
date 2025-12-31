@@ -12,8 +12,8 @@ using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
 namespace AirWash.Migrations
 {
     [DbContext(typeof(CarWashDbContext))]
-    [Migration("20251229132956_Booking-cars1")]
-    partial class Bookingcars1
+    [Migration("20251231075314_Booking-create-carwash-service2")]
+    partial class Bookingcreatecarwashservice2
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -65,6 +65,16 @@ namespace AirWash.Migrations
                     b.Property<int>("BookingId")
                         .HasColumnType("int");
 
+                    b.Property<int>("CarWashLocationId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("CarWashServiceId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("Color")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<string>("Make")
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
@@ -77,9 +87,16 @@ namespace AirWash.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<int>("Year")
+                        .HasColumnType("int");
+
                     b.HasKey("CarId");
 
                     b.HasIndex("BookingId");
+
+                    b.HasIndex("CarWashLocationId");
+
+                    b.HasIndex("CarWashServiceId");
 
                     b.ToTable("Cars");
                 });
@@ -118,11 +135,15 @@ namespace AirWash.Migrations
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("CarWashServiceId"));
 
+                    b.Property<string>("CarType")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
                     b.Property<int>("DurationMinutes")
                         .HasColumnType("int");
 
-                    b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                    b.Property<double>("Price")
+                        .HasColumnType("float");
 
                     b.Property<string>("ServiceName")
                         .IsRequired()
@@ -140,6 +161,9 @@ namespace AirWash.Migrations
                         .HasColumnType("int");
 
                     SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CarWashLocationId")
+                        .HasColumnType("int");
 
                     b.Property<string>("ComplexName")
                         .IsRequired()
@@ -212,13 +236,11 @@ namespace AirWash.Migrations
 
             modelBuilder.Entity("AirWash.Models.Booking", b =>
                 {
-                    b.HasOne("AirWash.Models.User", "User")
+                    b.HasOne("AirWash.Models.User", null)
                         .WithMany("Bookings")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
-
-                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("AirWash.Models.Car", b =>
@@ -229,7 +251,23 @@ namespace AirWash.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
+                    b.HasOne("AirWash.Models.CarWashLocation", "CarWashLocation")
+                        .WithMany()
+                        .HasForeignKey("CarWashLocationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("AirWash.Models.CarWashService", "CarWashService")
+                        .WithMany()
+                        .HasForeignKey("CarWashServiceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
                     b.Navigation("Booking");
+
+                    b.Navigation("CarWashLocation");
+
+                    b.Navigation("CarWashService");
                 });
 
             modelBuilder.Entity("AirWash.Models.CarWashLocation", b =>

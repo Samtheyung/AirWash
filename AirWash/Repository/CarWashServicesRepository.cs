@@ -13,11 +13,11 @@ namespace AirWash.Repository
             _logger = logger;
         }
 
-        public async Task<CarWashService> createCarWashService(CarWashService carWashService)
+        public async Task<CarWashService> CreateCarWashServiceAsync(CarWashService carWashService)
         {
             var  createWashService =  _context.CarWashServices.Add(carWashService);
 
-            if(createCarWashService == null)
+            if(createWashService == null)
             {
                 _logger.LogError("Failed to add Car Wash Service to the database context.");
                 return null;
@@ -32,7 +32,7 @@ namespace AirWash.Repository
             //await _context.SaveChangesAsync();
         }
 
-        public async Task<List<CarWashService>> getAllCarWashServices()
+        public async Task<List<CarWashService>> GetAllCarWashServicesAsync()
         {
             var carWashServices = _context.CarWashServices.ToList();
             if(carWashServices == null || carWashServices.Count == 0)
@@ -54,12 +54,12 @@ namespace AirWash.Repository
             return carWashService;
         }
 
-        public async Task<List<CarWashService>> getCarWashServicesByServiceName(string serviceName)
+        public async Task<CarWashService> GetCarWashServicesByServiceNameAndCarTypeAsync(string serviceName, string carType)
         {
             var carWashServices = _context.CarWashServices
-                .Where(cws => cws.ServiceName.Contains(serviceName))
-                .ToList();
-            if (carWashServices == null || carWashServices.Count == 0)
+                .Where(cws => cws.ServiceName.Contains(serviceName)).Where(cws => cws.CarType.Equals(carType))
+                .FirstOrDefault();
+            if (carWashServices == null)
             {
                 _logger.LogInformation($"No Car Wash Services found with Service Name containing: {serviceName}.");
                 return null;
@@ -67,7 +67,7 @@ namespace AirWash.Repository
             return carWashServices;
         }
 
-        public async Task<bool> deleteCarWashService(int id)
+        public async Task<bool> DeleteCarWashServiceAsync(int id)
         {
             var carWashService = await _context.CarWashServices.FindAsync(id);
             if(carWashService == null)
@@ -84,7 +84,7 @@ namespace AirWash.Repository
             return true;
         }
 
-        public async Task<CarWashService> updateCarWashService(CarWashService carWashService)
+        public async Task<CarWashService> UpdateCarWashService(CarWashService carWashService)
         {
             var existingService = await _context.CarWashServices.FindAsync(carWashService.CarWashServiceId);
             if(existingService == null)
